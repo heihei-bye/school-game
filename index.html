@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>赣州中学住校高中生的一天</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game" class="game">
+    <header id="statusBar" class="status-bar hidden" aria-label="角色状态栏">
+      <div class="status-chip">
+        <span>Study Progress</span>
+        <strong id="studyValue">0</strong>
+        <div class="meter"><div id="studyFill" class="meter-fill study"></div></div>
+      </div>
+      <div class="status-chip">
+        <span>Energy</span>
+        <strong id="energyValue">80 / 100</strong>
+        <div class="meter"><div id="energyFill" class="meter-fill energy"></div></div>
+      </div>
+      <div class="status-chip">
+        <span>Stress</span>
+        <strong id="stressValue">40 / 100</strong>
+        <div class="meter"><div id="stressFill" class="meter-fill stress"></div></div>
+      </div>
+    </header>
+
+    <section id="audioPanel" class="audio-panel" aria-label="音频设置">
+      <button id="audioToggle" class="audio-toggle" type="button">音频</button>
+      <div id="audioControls" class="audio-controls hidden">
+        <label>
+          <span>背景音乐</span>
+          <input id="musicVolume" type="range" min="0" max="100" value="42" />
+        </label>
+        <label>
+          <span>环境声</span>
+          <input id="ambienceVolume" type="range" min="0" max="100" value="36" />
+        </label>
+        <label>
+          <span>音效</span>
+          <input id="sfxVolume" type="range" min="0" max="100" value="68" />
+        </label>
+        <button id="muteToggle" class="pixel-button compact" type="button">静音</button>
+      </div>
+    </section>
+
+    <main id="screen" class="screen"></main>
+
+    <button id="escapeButton" class="escape-button hidden" type="button">我想结束这一切</button>
+
+    <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-panel pixel-panel">
+        <h2 id="confirmTitle">你真的要结束自己的生命吗？</h2>
+        <div class="modal-actions">
+          <button id="leaveDay" class="pixel-button danger" type="button">结束生命</button>
+          <button id="stayDay" class="pixel-button" type="button">我选择活下去</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
